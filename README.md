@@ -1,30 +1,30 @@
 # Learning Dashboard
 
-A production-quality Next.js student learning dashboard with a dark, minimal bento layout, Framer Motion animations, and Supabase-backed course data.
+A high-performance student learning dashboard built with a dark, modern bento-grid layout. The application features hardware-accelerated animations, responsive design, and dynamic data fetching from Supabase.
 
-## Tech stack
+## Architecture & Technology Stack
 
-- Next.js App Router (`src/`)
-- TypeScript (strict)
-- Tailwind CSS v4
-- Framer Motion
-- Lucide React
-- Supabase (`@supabase/ssr`)
+- **Framework**: Next.js App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Database**: Supabase (@supabase/ssr)
 
-## Getting started
+## Local Development
 
-### 1. Install dependencies
+### 1. Installation
 
-Dependencies are already listed in `package.json`. If needed:
+Install the required project dependencies:
 
 ```bash
 npm install
 ```
 
-### 2. Supabase setup
+### 2. Database Configuration
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run:
+1. Create a new project at [Supabase](https://supabase.com).
+2. Open the SQL Editor in your Supabase dashboard and execute the following schema:
 
 ```sql
 create table courses (
@@ -49,63 +49,47 @@ insert into courses (title, progress, icon_name) values
 ('Next.js App Router', 60, 'Layers');
 ```
 
-> **Note:** The policy says `to anon` — that is a **database role** inside Postgres, not an env variable name. Requests made with your **Publishable** API key run as the `anon` role. You do **not** need a separate “anon” key in `.env.local`.
+### 3. Environment Variables
 
-3. In **Settings → API**, copy the **Project URL** and **Publishable** key (safe for the browser; this replaces the older “anon” label in the dashboard).
-
-### 3. Environment variables
-
-Copy the example file and fill in your values:
+Create a `.env.local` file in the project root:
 
 ```bash
 cp .env.example .env.local
 ```
+
+Add your Supabase credentials (found in Settings -> API):
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_project_url
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
 ```
 
-Never commit `.env.local`. It is ignored via `.gitignore`.
+### 4. Start the Application
 
-### 4. Run locally
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+The application will be available at [http://localhost:3000](http://localhost:3000).
 
-## Scripts
+<!-- ## Deployment
 
-| Command        | Description              |
-|----------------|--------------------------|
-| `npm run dev`  | Start development server |
-| `npm run build`| Production build         |
-| `npm run start`| Start production server  |
-| `npm run lint` | Run ESLint               |
+The application is optimized for deployment on Vercel. 
 
-## Project structure
+1. Push your repository to GitHub.
+2. Import the repository into your Vercel dashboard.
+3. In the project settings on Vercel, add the following environment variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+4. Click Deploy. -->
 
-```
-src/
-  app/           # layout, page, loading, globals
-  components/    # Dashboard, tiles, Sidebar, ErrorState
-  lib/
-    supabase/    # server + browser clients
-    types.ts
-    mock-data.ts # unused when Supabase is wired; kept for reference
-```
+## Scripts Reference
 
-## Deploy on Vercel
-
-1. Push the repo to GitHub.
-2. Import the project on [vercel.com](https://vercel.com).
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` under **Project Settings → Environment Variables**.
-4. Deploy.
-
-`vercel.json` is included with `"framework": "nextjs"`.
-
-## License
-
-Private assessment project.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
