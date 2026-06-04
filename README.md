@@ -11,6 +11,20 @@ A high-performance student learning dashboard built with a dark, modern bento-gr
 - **Icons**: Lucide React
 - **Database**: Supabase (@supabase/ssr)
 
+## Design & Architectural Decisions
+
+### Architectural Choices
+The application uses a Bento Grid layout to maximize spatial efficiency and present a modern, visually dense interface. Tailwind CSS is leveraged for utility-first styling to ensure rapid iteration, while Framer Motion handles hardware-accelerated micro-interactions and staggered page-load orchestration to create a premium, buttery-smooth feel.
+
+### Server & Client Component Split
+To balance performance and interactivity, the application strictly separates Server and Client Components:
+- **Server Components:** The main page and Supabase data-fetching logic run entirely on the server. This ensures secure database communication and sends zero JavaScript to the client for the initial data payload, resulting in faster load times.
+- **Client Components (`"use client"`):** Interactive UI elements such as the `Dashboard`, `Sidebar`, and the animated Bento tiles (like `CourseCard`) are isolated as Client Components. This enables them to utilize React state and Framer Motion for rich client-side interactivity on top of the server-rendered foundation.
+
+### Challenges Faced
+- **Staggered Animations vs Layout Shifts:** Ensuring that Framer Motion's staggered entrance animations fired smoothly without causing jarring layout shifts required careful orchestration of initial opacity states and CSS grid boundaries.
+- **Supabase SSR Integration:** Adapting to the latest `@supabase/ssr` package within the Next.js App Router required carefully managing the strict server-client boundaries to ensure data was fetched securely on the server before being passed as static props to the interactive client dashboard.
+
 ## Local Development
 
 ### 1. Installation
